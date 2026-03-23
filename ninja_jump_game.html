@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ninja Jump Game</title>
+
+<style>
+
+body{
+margin:0;
+background:#111;
+font-family:Arial;
+text-align:center;
+color:white;
+}
+
+h1{
+margin:10px;
+}
+
+#score{
+font-size:20px;
+}
+
+#game{
+width:500px;
+height:300px;
+background:#222;
+margin:auto;
+position:relative;
+overflow:hidden;
+border:3px solid white;
+}
+
+/* ninja */
+
+#ninja{
+width:40px;
+height:60px;
+background:#00cec9;
+position:absolute;
+bottom:0;
+left:50px;
+border-radius:8px;
+}
+
+/* obstacle */
+
+#obstacle{
+width:30px;
+height:50px;
+background:#e74c3c;
+position:absolute;
+bottom:0;
+right:-30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🥷 Ninja Jump</h1>
+<div id="score">Score: 0</div>
+
+<div id="game">
+
+<div id="ninja"></div>
+<div id="obstacle"></div>
+
+</div>
+
+<script>
+
+const ninja = document.getElementById("ninja")
+const obstacle = document.getElementById("obstacle")
+
+let jumping = false
+let score = 0
+
+// jump function
+
+function jump(){
+
+if(jumping) return
+
+jumping = true
+
+let up = setInterval(function(){
+
+let bottom = parseInt(window.getComputedStyle(ninja).getPropertyValue("bottom"))
+
+if(bottom >= 120){
+clearInterval(up)
+
+let down = setInterval(function(){
+
+let bottom = parseInt(window.getComputedStyle(ninja).getPropertyValue("bottom"))
+
+if(bottom <= 0){
+clearInterval(down)
+jumping = false
+}else{
+ninja.style.bottom = bottom - 5 + "px"
+}
+
+},20)
+
+}else{
+ninja.style.bottom = bottom + 5 + "px"
+}
+
+},20)
+
+}
+
+document.addEventListener("keydown",function(e){
+
+if(e.code === "Space"){
+jump()
+}
+
+})
+
+// move obstacle
+
+let obstacleX = 500
+
+function moveObstacle(){
+
+obstacleX -= 5
+
+if(obstacleX < -30){
+obstacleX = 500
+score++
+document.getElementById("score").innerText = "Score: " + score
+}
+
+obstacle.style.left = obstacleX + "px"
+
+// collision detection
+
+let ninjaBottom = parseInt(window.getComputedStyle(ninja).getPropertyValue("bottom"))
+
+if(obstacleX < 90 && obstacleX > 40 && ninjaBottom < 50){
+
+alert("Game Over! Score: " + score)
+location.reload()
+
+}
+
+requestAnimationFrame(moveObstacle)
+
+}
+
+moveObstacle()
+
+</script>
+
+</body>
+</html>
